@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANCO OSITO - ATM SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="terminal-container">
+        <h1>>>> BANCO OSITO <<<</h1>
+        
+        <div id="menuPrincipal" class="screen">
+            <p>BIENVENIDO AL SISTEMA CENTRAL</p>
+            <button onclick="mostrarPantalla('pantallaRegistro')">1= AÑADIR USUARIO NUEVO</button>
+            <button onclick="mostrarPantalla('pantallaLogin')">2= INGRESAR USUARIO</button>
+        </div>
+
+        <div id="pantallaRegistro" class="screen" style="display:none;">
+            <h2>REGISTRO DE NUEVA CUENTA</h2>
+            <input type="text" id="regNombre" placeholder="NOMBRE">
+            <input type="text" id="regApellido" placeholder="APELLIDO">
+            <input type="password" id="regClave" placeholder="CREAR CLAVE">
+            <input type="number" id="regSaldo" placeholder="DEPÓSITO INICIAL $">
+            <button onclick="registrarUsuario()">CREAR CUENTA</button>
+            <button class="btn-cancel" onclick="mostrarPantalla('menuPrincipal')">VOLVER</button>
+        </div>
+
+        <div id="pantallaLogin" class="screen" style="display:none;">
+            <h2>IDENTIFICACIÓN</h2>
+            <input type="text" id="logNombre" placeholder="NOMBRE + APELLIDO">
+            <input type="password" id="logClave" placeholder="CLAVE">
+            <button onclick="login()">INGRESAR</button>
+            <button class="btn-cancel" onclick="mostrarPantalla('menuPrincipal')">VOLVER</button>
+        </div>
+
+        <div id="pantallaCajero" class="screen" style="display:none;">
+            <p id="infoUsuario"></p>
+            <button onclick="consultarSaldo()">1= CONSULTAR SALDO</button>
+            <button onclick="mostrarOperacion('deposito')">2= DEPOSITAR</button>
+            <button onclick="mostrarOperacion('retiro')">3= RETIRAR</button>
+            <button onclick="mostrarOperacion('transferencia')">4= TRANSFERIR</button>
+            <button onclick="mostrarPantalla('menuPrincipal')">5= SALIR</button>
+        </div>
+
+        <div id="pantallaOperacion" class="screen" style="display:none;">
+            <h3 id="tituloOperacion"></h3>
+            <div id="inputsOperacion"></div>
+            <button id="btnEjecutar" onclick="ejecutarOperacion()">EJECUTAR</button>
+            <button class="btn-cancel" onclick="mostrarPantalla('pantallaCajero')">CANCELAR</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
